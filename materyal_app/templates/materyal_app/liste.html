@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Ders Materyalleri</title>
+</head>
+<body>
+    <h2>Yüklenen Ders Materyalleri</h2>
+    <a href="{% url 'materyal_yukle' %}">+ Yeni Yükle</a>
+    <hr>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+        {% for materyal in materyaller %}
+            <div style="border: 1px solid #ccc; padding: 15px; border-radius: 8px; width: 300px;">
+                <h3>{{ materyal.baslik }}</h3>
+                <p><small>{{ materyal.yuklenme_tarihi|date:"d M Y" }}</small></p>
+                <p>{{ materyal.aciklama }}</p>
+
+                {% if materyal.kapak_resmi %}
+                    <img src="{{ materyal.kapak_resmi.url }}" alt="Kapak" style="max-width: 100%; height: auto; border-radius: 4px;">
+                {% endif %}
+
+                <br><br>
+                {% if materyal.dosya %}
+                    <a href="{{ materyal.dosya.url }}" download style="padding: 5px 10px; background-color: #007bff; color: white; text-decoration: none; border-radius: 4px;">
+                        Dosyayı İndir
+                    </a>
+                {% endif %}
+            </div>
+        {% empty %}
+            <p>Henüz hiçbir materyal yüklenmemiş.</p>
+        {% endfor %}
+    </div>
+</body>
+</html>

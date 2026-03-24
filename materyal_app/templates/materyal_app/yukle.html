@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Yeni Materyal Yükle</title>
+</head>
+<body>
+    <h2>Yeni Ders Materyali Ekle</h2>
+    
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Sisteme Yükle</button>
+    </form>
+    
+    <br>
+    <a href="{% url 'materyal_listesi' %}">Listeye Dön</a>
+</body>
+</html>
